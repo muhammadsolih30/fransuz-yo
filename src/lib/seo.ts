@@ -10,7 +10,7 @@ export const SITE_PHONE = "+998947382221";
 export const SITE_SAME_AS = [
   "https://t.me/France_TCF",
   "https://t.me/Francais_languee",
-  "https://www.instagram.com/francais_languee/",
+  "https://www.instagram.com/francais_langueee?knvt=MTM3cnFmZ3ZjN200cw%3D%3D&utm_source=qr",
 ] as const;
 
 export const DEFAULT_KEYWORDS =

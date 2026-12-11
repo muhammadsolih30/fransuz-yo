@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import type { ReactNode } from "react";
 import {
   Briefcase,
   FileText,
@@ -43,6 +44,33 @@ const TeachersPageSections = lazy(() =>
 
 function SectionSkeleton() {
   return <div className="section-skeleton" aria-hidden />;
+}
+
+function DeferredSection({ children }: { children: ReactNode }) {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(false);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || active) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setActive(true);
+        observer.disconnect();
+      },
+      { rootMargin: "400px 0px" },
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [active]);
+
+  return (
+    <div ref={sectionRef}>
+      {active ? <Suspense fallback={<SectionSkeleton />}>{children}</Suspense> : <SectionSkeleton />}
+    </div>
+  );
 }
 
 export const Route = createFileRoute("/")({
@@ -213,18 +241,18 @@ function HomePage() {
         </div>
       </section>
 
-      <Suspense fallback={<SectionSkeleton />}>
+      <DeferredSection>
         <AboutPageSections embedded />
-      </Suspense>
-      <Suspense fallback={<SectionSkeleton />}>
+      </DeferredSection>
+      <DeferredSection>
         <CoursesPageSections embedded />
-      </Suspense>
+      </DeferredSection>
 
       <section className="relative py-7 site-nav-marquee site-nav-marquee--red overflow-hidden group border-y border-[#e83848]/35">
-        <div className="pointer-events-none absolute inset-0 bg-[#12080a]" />
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_120%_at_50%_50%,rgba(232,56,72,0.28),transparent_70%)]" />
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-24 z-10 bg-gradient-to-r from-[#12080a] to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-24 z-10 bg-gradient-to-l from-[#12080a] to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-[#351117]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_120%_at_50%_50%,rgba(232,56,72,0.4),transparent_70%)]" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-24 z-10 bg-gradient-to-r from-[#351117] to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-24 z-10 bg-gradient-to-l from-[#351117] to-transparent" />
         <div className="relative z-[1] flex animate-marquee site-nav-marquee__track whitespace-nowrap group-hover:[animation-play-state:paused]">
           {[...Array(2)].map((_, dup) => (
             <div key={dup} className="flex items-center shrink-0">
@@ -262,12 +290,12 @@ function HomePage() {
         </div>
       </section>
 
-      <Suspense fallback={<SectionSkeleton />}>
+      <DeferredSection>
         <ResultsPageSections embedded />
-      </Suspense>
-      <Suspense fallback={<SectionSkeleton />}>
+      </DeferredSection>
+      <DeferredSection>
         <TeachersPageSections embedded />
-      </Suspense>
+      </DeferredSection>
 
       <section className="site-section site-section--cream py-20 lg:py-28 relative section-ambient">
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -20,7 +20,7 @@ const CONTACT_ICONS = [Phone, TelegramIcon, TelegramIcon, MapPin] as const;
 
 const SOCIAL_HREFS = [
   "https://t.me/Francais_languee",
-  "https://www.instagram.com/francais_languee/reels/",
+  "https://www.instagram.com/francais_langueee?knvt=MTM3cnFmZ3ZjN200cw%3D%3D&utm_source=qr",
   "https://t.me/Fransuzu",
   "https://t.me/France_TCF",
 ] as const;

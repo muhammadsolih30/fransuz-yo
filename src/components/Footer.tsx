@@ -10,7 +10,11 @@ export function Footer() {
 
   const socials = [
     { label: t.social.telegram, href: "https://t.me/Francais_languee", icon: TelegramIcon },
-    { label: t.social.instagram, href: "https://www.instagram.com/francais_languee/reels/", icon: InstagramIcon },
+    {
+      label: t.social.instagram,
+      href: "https://www.instagram.com/francais_langueee?knvt=MTM3cnFmZ3ZjN200cw%3D%3D&utm_source=qr",
+      icon: InstagramIcon,
+    },
     { label: t.social.results, href: "https://t.me/Fransuzu", icon: BarChart3 },
     { label: t.social.admin, href: "https://t.me/France_TCF", icon: TelegramIcon },
   ];
